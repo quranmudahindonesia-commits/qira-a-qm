@@ -10,33 +10,170 @@
 
 import { Route as rootRouteImport } from './routes/__root'
 import { Route as IndexRouteImport } from './routes/index'
+import { Route as AuthenticatedRouteRouteImport } from './routes/_authenticated/route'
+import { Route as AuthRouteImport } from './routes/auth'
+import { Route as ResetPasswordRouteImport } from './routes/reset-password'
+import { Route as AuthenticatedDashboardRouteImport } from './routes/_authenticated/dashboard'
+import { Route as AuthenticatedHafalanRouteImport } from './routes/_authenticated/hafalan'
+import { Route as AuthenticatedKelasRouteImport } from './routes/_authenticated/kelas'
+import { Route as AuthenticatedMembershipRouteImport } from './routes/_authenticated/membership'
+import { Route as AuthenticatedMushafRouteImport } from './routes/_authenticated/mushaf'
+import { Route as AuthenticatedTahsinIndexRouteImport } from './routes/_authenticated/tahsin.index'
+import { Route as AuthenticatedTahsinLessonIdRouteImport } from './routes/_authenticated/tahsin.$lessonId'
+import { Route as AuthenticatedTahsinRangkumanRouteImport } from './routes/_authenticated/tahsin.rangkuman'
 
 const IndexRoute = IndexRouteImport.update({
   id: '/',
   path: '/',
   getParentRoute: () => rootRouteImport,
 } as any)
+const AuthenticatedRouteRoute = AuthenticatedRouteRouteImport.update({
+  id: '/_authenticated',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthRoute = AuthRouteImport.update({
+  id: '/auth',
+  path: '/auth',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ResetPasswordRoute = ResetPasswordRouteImport.update({
+  id: '/reset-password',
+  path: '/reset-password',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const AuthenticatedDashboardRoute = AuthenticatedDashboardRouteImport.update({
+  id: '/dashboard',
+  path: '/dashboard',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedHafalanRoute = AuthenticatedHafalanRouteImport.update({
+  id: '/hafalan',
+  path: '/hafalan',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedKelasRoute = AuthenticatedKelasRouteImport.update({
+  id: '/kelas',
+  path: '/kelas',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMembershipRoute = AuthenticatedMembershipRouteImport.update({
+  id: '/membership',
+  path: '/membership',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedMushafRoute = AuthenticatedMushafRouteImport.update({
+  id: '/mushaf',
+  path: '/mushaf',
+  getParentRoute: () => AuthenticatedRouteRoute,
+} as any)
+const AuthenticatedTahsinIndexRoute =
+  AuthenticatedTahsinIndexRouteImport.update({
+    id: '/tahsin/',
+    path: '/tahsin/',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTahsinLessonIdRoute =
+  AuthenticatedTahsinLessonIdRouteImport.update({
+    id: '/tahsin/$lessonId',
+    path: '/tahsin/$lessonId',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
+const AuthenticatedTahsinRangkumanRoute =
+  AuthenticatedTahsinRangkumanRouteImport.update({
+    id: '/tahsin/rangkuman',
+    path: '/tahsin/rangkuman',
+    getParentRoute: () => AuthenticatedRouteRoute,
+  } as any)
 
 export interface FileRoutesByFullPath {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/hafalan': typeof AuthenticatedHafalanRoute
+  '/kelas': typeof AuthenticatedKelasRoute
+  '/membership': typeof AuthenticatedMembershipRoute
+  '/mushaf': typeof AuthenticatedMushafRoute
+  '/tahsin/$lessonId': typeof AuthenticatedTahsinLessonIdRoute
+  '/tahsin/rangkuman': typeof AuthenticatedTahsinRangkumanRoute
+  '/tahsin/': typeof AuthenticatedTahsinIndexRoute
 }
 export interface FileRoutesByTo {
   '/': typeof IndexRoute
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/dashboard': typeof AuthenticatedDashboardRoute
+  '/hafalan': typeof AuthenticatedHafalanRoute
+  '/kelas': typeof AuthenticatedKelasRoute
+  '/membership': typeof AuthenticatedMembershipRoute
+  '/mushaf': typeof AuthenticatedMushafRoute
+  '/tahsin/$lessonId': typeof AuthenticatedTahsinLessonIdRoute
+  '/tahsin/rangkuman': typeof AuthenticatedTahsinRangkumanRoute
+  '/tahsin': typeof AuthenticatedTahsinIndexRoute
 }
 export interface FileRoutesById {
   __root__: typeof rootRouteImport
   '/': typeof IndexRoute
+  '/_authenticated': typeof AuthenticatedRouteRouteWithChildren
+  '/auth': typeof AuthRoute
+  '/reset-password': typeof ResetPasswordRoute
+  '/_authenticated/dashboard': typeof AuthenticatedDashboardRoute
+  '/_authenticated/hafalan': typeof AuthenticatedHafalanRoute
+  '/_authenticated/kelas': typeof AuthenticatedKelasRoute
+  '/_authenticated/membership': typeof AuthenticatedMembershipRoute
+  '/_authenticated/mushaf': typeof AuthenticatedMushafRoute
+  '/_authenticated/tahsin/$lessonId': typeof AuthenticatedTahsinLessonIdRoute
+  '/_authenticated/tahsin/rangkuman': typeof AuthenticatedTahsinRangkumanRoute
+  '/_authenticated/tahsin/': typeof AuthenticatedTahsinIndexRoute
 }
 export interface FileRouteTypes {
   fileRoutesByFullPath: FileRoutesByFullPath
-  fullPaths: '/'
+  fullPaths:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/hafalan'
+    | '/kelas'
+    | '/membership'
+    | '/mushaf'
+    | '/tahsin/$lessonId'
+    | '/tahsin/rangkuman'
+    | '/tahsin/'
   fileRoutesByTo: FileRoutesByTo
-  to: '/'
-  id: '__root__' | '/'
+  to:
+    | '/'
+    | '/auth'
+    | '/reset-password'
+    | '/dashboard'
+    | '/hafalan'
+    | '/kelas'
+    | '/membership'
+    | '/mushaf'
+    | '/tahsin/$lessonId'
+    | '/tahsin/rangkuman'
+    | '/tahsin'
+  id:
+    | '__root__'
+    | '/'
+    | '/_authenticated'
+    | '/auth'
+    | '/reset-password'
+    | '/_authenticated/dashboard'
+    | '/_authenticated/hafalan'
+    | '/_authenticated/kelas'
+    | '/_authenticated/membership'
+    | '/_authenticated/mushaf'
+    | '/_authenticated/tahsin/$lessonId'
+    | '/_authenticated/tahsin/rangkuman'
+    | '/_authenticated/tahsin/'
   fileRoutesById: FileRoutesById
 }
 export interface RootRouteChildren {
   IndexRoute: typeof IndexRoute
+  AuthenticatedRouteRoute: typeof AuthenticatedRouteRouteWithChildren
+  AuthRoute: typeof AuthRoute
+  ResetPasswordRoute: typeof ResetPasswordRoute
 }
 
 declare module '@tanstack/react-router' {
@@ -48,11 +185,116 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof IndexRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/_authenticated': {
+      id: '/_authenticated'
+      path: ''
+      fullPath: '/'
+      preLoaderRoute: typeof AuthenticatedRouteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/auth': {
+      id: '/auth'
+      path: '/auth'
+      fullPath: '/auth'
+      preLoaderRoute: typeof AuthRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/reset-password': {
+      id: '/reset-password'
+      path: '/reset-password'
+      fullPath: '/reset-password'
+      preLoaderRoute: typeof ResetPasswordRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/_authenticated/dashboard': {
+      id: '/_authenticated/dashboard'
+      path: '/dashboard'
+      fullPath: '/dashboard'
+      preLoaderRoute: typeof AuthenticatedDashboardRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/hafalan': {
+      id: '/_authenticated/hafalan'
+      path: '/hafalan'
+      fullPath: '/hafalan'
+      preLoaderRoute: typeof AuthenticatedHafalanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/kelas': {
+      id: '/_authenticated/kelas'
+      path: '/kelas'
+      fullPath: '/kelas'
+      preLoaderRoute: typeof AuthenticatedKelasRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/membership': {
+      id: '/_authenticated/membership'
+      path: '/membership'
+      fullPath: '/membership'
+      preLoaderRoute: typeof AuthenticatedMembershipRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/mushaf': {
+      id: '/_authenticated/mushaf'
+      path: '/mushaf'
+      fullPath: '/mushaf'
+      preLoaderRoute: typeof AuthenticatedMushafRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tahsin/': {
+      id: '/_authenticated/tahsin/'
+      path: '/tahsin'
+      fullPath: '/tahsin/'
+      preLoaderRoute: typeof AuthenticatedTahsinIndexRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tahsin/$lessonId': {
+      id: '/_authenticated/tahsin/$lessonId'
+      path: '/tahsin/$lessonId'
+      fullPath: '/tahsin/$lessonId'
+      preLoaderRoute: typeof AuthenticatedTahsinLessonIdRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
+    '/_authenticated/tahsin/rangkuman': {
+      id: '/_authenticated/tahsin/rangkuman'
+      path: '/tahsin/rangkuman'
+      fullPath: '/tahsin/rangkuman'
+      preLoaderRoute: typeof AuthenticatedTahsinRangkumanRouteImport
+      parentRoute: typeof AuthenticatedRouteRoute
+    }
   }
 }
 
+interface AuthenticatedRouteRouteChildren {
+  AuthenticatedDashboardRoute: typeof AuthenticatedDashboardRoute
+  AuthenticatedHafalanRoute: typeof AuthenticatedHafalanRoute
+  AuthenticatedKelasRoute: typeof AuthenticatedKelasRoute
+  AuthenticatedMembershipRoute: typeof AuthenticatedMembershipRoute
+  AuthenticatedMushafRoute: typeof AuthenticatedMushafRoute
+  AuthenticatedTahsinLessonIdRoute: typeof AuthenticatedTahsinLessonIdRoute
+  AuthenticatedTahsinRangkumanRoute: typeof AuthenticatedTahsinRangkumanRoute
+  AuthenticatedTahsinIndexRoute: typeof AuthenticatedTahsinIndexRoute
+}
+
+const AuthenticatedRouteRouteChildren: AuthenticatedRouteRouteChildren = {
+  AuthenticatedDashboardRoute: AuthenticatedDashboardRoute,
+  AuthenticatedHafalanRoute: AuthenticatedHafalanRoute,
+  AuthenticatedKelasRoute: AuthenticatedKelasRoute,
+  AuthenticatedMembershipRoute: AuthenticatedMembershipRoute,
+  AuthenticatedMushafRoute: AuthenticatedMushafRoute,
+  AuthenticatedTahsinLessonIdRoute: AuthenticatedTahsinLessonIdRoute,
+  AuthenticatedTahsinRangkumanRoute: AuthenticatedTahsinRangkumanRoute,
+  AuthenticatedTahsinIndexRoute: AuthenticatedTahsinIndexRoute,
+}
+
+const AuthenticatedRouteRouteWithChildren =
+  AuthenticatedRouteRoute._addFileChildren(AuthenticatedRouteRouteChildren)
+
 const rootRouteChildren: RootRouteChildren = {
   IndexRoute: IndexRoute,
+  AuthenticatedRouteRoute: AuthenticatedRouteRouteWithChildren,
+  AuthRoute: AuthRoute,
+  ResetPasswordRoute: ResetPasswordRoute,
 }
 export const routeTree = rootRouteImport
   ._addFileChildren(rootRouteChildren)

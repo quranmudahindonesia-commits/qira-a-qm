@@ -4,3 +4,4 @@
 - [x] Fase 3: Mushaf reader + Hafalan + kuis pemahaman
 - [x] Fase 4: Kelas Video Pro + uji alur membership
 - [ ] Menunggu pemilik: video kelas, harga & voucher asli, pembayaran sungguhan
+- [x] Tampilkan halaman depan (landing page) kepada pemilik

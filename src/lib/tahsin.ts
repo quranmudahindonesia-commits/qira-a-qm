@@ -93,7 +93,7 @@ const GHUNNAH: Lesson = {
     { ref: "105:4", surah: "Al-Fiil", ayah: 4, text: "تَرْمِيهِم بِحِجَارَةٍ مِّن سِجِّيلٍ" },
     { ref: "114:6", surah: "An-Nas", ayah: 6, text: "مِنَ ٱلْجِنَّةِ وَٱلنَّاسِ" },
   ],
-  target: `[نم]\u0651[${MARKS}]*|[نم](?=[\u06E2\\s])|[\u064B\u064C\u064D](?=\\s)`,
+  target: `[نم][\u064B-\u0650]?\u0651[${MARKS}]*|[نم](?=[\u06E2\\s])|[\u064B\u064C\u064D](?=\\s)`,
   image: null,
 };
 

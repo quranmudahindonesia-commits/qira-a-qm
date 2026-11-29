@@ -119,7 +119,7 @@ function Dashboard() {
                 <XAxis dataKey="name" tick={{ fontSize: 11 }} tickLine={false} axisLine={false} interval={0} />
                 <YAxis domain={[0, 100]} tick={{ fontSize: 11 }} tickLine={false} axisLine={false} unit="%" />
                 <Tooltip formatter={(v) => [`${String(v)}%`, "Lancar"]} cursor={{ fill: "var(--muted)" }} />
-                <Bar dataKey="value" radius={[8, 8, 0, 0]} background={{ fill: "var(--muted)", radius: 8 }}>
+                <Bar dataKey="value" radius={[8, 8, 0, 0]} minPointSize={3} isAnimationActive={false} background={{ fill: "var(--muted)", radius: 8 }}>
                   {chart.map((c) => <Cell key={c.name} fill={c.color} />)}
                 </Bar>
               </BarChart>
